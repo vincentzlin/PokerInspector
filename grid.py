@@ -2,6 +2,7 @@ from PokerRoom import Card, ranks
 from equity import simulate
 from pathlib import Path
 import json
+import plotly.graph_objects as go
 
 hightolow = ranks[::-1]
 letters = {14: "A", 13: "K", 12: "Q", 11: "J", 10: "T"}
@@ -71,3 +72,14 @@ elif save == "n":
     
 for linez in equities:
     print([round(l, 2) for l in linez])
+
+
+vgrid = go.Figure(go.Heatmap(
+    z=equities,
+    text=gridy,
+    texttemplate="%{text}",
+    hovertemplate="%{text}: %{z:.1%}<extra></extra>",
+))
+vgrid.update_yaxes(autorange="reversed")
+vgrid.update_layout(width=800, height=800, title="Preflop equity vs a random hand")
+vgrid.show()
